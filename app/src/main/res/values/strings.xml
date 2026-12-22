@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">لعبة الأحاديث</string>
+    <string name="screen_title">الأحاديث</string>
+    <string name="screen_subtitle">الأربعون النووية · ٤٢ حديثًا بالصوت</string>
+    <string name="search_hint">ابحث بالعنوان أو الرقم</string>
+    <string name="no_results">لا توجد نتائج</string>
+    <string name="cd_play">تشغيل أو إيقاف مؤقت</string>
+    <string name="cd_rewind">رجوع ١٠ ثوانٍ</string>
+    <string name="cd_forward">تقديم ١٠ ثوانٍ</string>
+    <string name="cd_stop">إيقاف</string>
+    <string name="channel_name">تشغيل الصوت</string>
+</resources>
