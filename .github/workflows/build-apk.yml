@@ -1,0 +1,42 @@
+name: Build Release APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Generate Keystore for Signing
+        run: |
+          keytool -genkey -v -keystore release.keystore -alias hadith_key -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=HadithApp, OU=Dev, O=Qalam, L=Cairo, S=Cairo, C=EG"
+
+      - name: Build Signed Release APK
+        run: |
+          ./gradlew assembleRelease -Pandroid.injected.signing.store.file=$(pwd)/release.keystore -Pandroid.injected.signing.store.password=123456 -Pandroid.injected.signing.key.alias=hadith_key -Pandroid.injected.signing.key.password=123456
+
+      - name: Upload Signed APK & Keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: hadith-app-release
+          path: |
+            app/build/outputs/apk/release/*.apk
+            release.keystore
